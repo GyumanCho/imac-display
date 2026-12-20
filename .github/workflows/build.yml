@@ -1,0 +1,18 @@
+name: build
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --workspace
+  macos:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup target add x86_64-apple-darwin
+      - run: ./scripts/build-mac.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: idisplay
+          path: dist/
